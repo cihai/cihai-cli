@@ -23,7 +23,7 @@ $ uv sync --all-extras --dev
 
 This installs the `dev` dependency group: `cihai` and `PyYAML` (runtime),
 `pytest` plus `pytest-rerunfailures`, `pytest-mock`, and `pytest-watcher`
-(testing), `ruff` and `mypy` plus type stubs (lint), `coverage` and
+(testing), `ruff` and `ty` plus type stubs (lint), `coverage` and
 `pytest-cov` (coverage), and the `gp-sphinx` documentation stack (docs).
 
 ## The gates
@@ -43,7 +43,7 @@ $ uv run ruff check . --fix --show-fixes
 Type-check:
 
 ```console
-$ uv run mypy .
+$ uv run ty check .
 ```
 
 Test:
@@ -60,10 +60,9 @@ in `pyproject.toml`, so there is no separate doctest step and a green
 a second, independent check: `tests/test_docs_examples.py` runs the literal
 `cihai` commands shown there and compares the output.
 
-CI (`.github/workflows/tests.yml`) runs `ruff check .`, `ruff format . --check`,
-`mypy .`, and `pytest --cov=./ --cov-report=xml` on every push and pull
-request, against Python 3.15. That is the order of record; every gate it runs
-has to pass before a change is done.
+CI runs Ruff, ty, and the test suite with coverage on Python 3.15. It
+type-checks the project twice, once at the minimum supported Python
+version and once at the matrix version.
 
 Before claiming a test or a gate works, show it failing. A gate that has
 never been red is an assumption. Fix a regression rather than disabling or
@@ -77,8 +76,9 @@ skipping its test.
   so on.
 - Every file starts with `from __future__ import annotations` — `ruff`'s
   `isort` config (`required-imports`) enforces it.
-- `mypy` runs with `strict = true` against `src/` and `tests/`
-  (`[tool.mypy]` in `pyproject.toml`), targeting Python 3.11.
+- `ty check .` checks the package, tests, root fixtures, Sphinx configuration,
+  and documentation extensions. Its default target is the minimum Python
+  version in `requires-python`. Ruff requires parameter and return annotations.
 
 ## Tests
 
