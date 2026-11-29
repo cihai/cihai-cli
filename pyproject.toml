@@ -53,7 +53,8 @@ include = [
 ]
 dependencies = [
   "cihai~=0.38.0",
-  "PyYAML"
+  "PyYAML",
+  "SQLAlchemy",
 ]
 
 [project.urls]

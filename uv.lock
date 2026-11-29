@@ -341,6 +341,7 @@ source = { editable = "." }
 dependencies = [
     { name = "cihai" },
     { name = "pyyaml" },
+    { name = "sqlalchemy" },
 ]
 
 [package.dev-dependencies]
@@ -393,6 +394,7 @@ testing = [
 requires-dist = [
     { name = "cihai", specifier = "~=0.38.0" },
     { name = "pyyaml" },
+    { name = "sqlalchemy" },
 ]
 
 [package.metadata.requires-dev]
