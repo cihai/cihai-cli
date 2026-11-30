@@ -161,7 +161,7 @@ $ cd cihai-cli
 contributing](https://cihai.git-pull.com/contributing/), or read this
 repository's [CONTRIBUTING.md](.github/CONTRIBUTING.md) for the exact gates.
 We use the same conventions / tools across all cihai projects: `pytest`,
-`sphinx`, `mypy`, `ruff`, `tmuxp`, and file watcher helpers (e.g. `entr(1)`).
+`sphinx`, `ruff`, `tmuxp`, and file watcher helpers (e.g. `entr(1)`).
 
 ## Python versions
 

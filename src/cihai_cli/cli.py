@@ -9,6 +9,7 @@ import textwrap
 import typing as t
 
 import yaml
+from sqlalchemy.orm import object_mapper
 
 from cihai.__about__ import __version__ as cihai_version
 from cihai.core import Cihai
@@ -237,12 +238,13 @@ def command_info(c: Cihai, char: str, show_all: bool) -> None:
     if not query:
         log.info("No records found for %s", char)
         sys.exit()
-    for col, _, _ in query.__table__.columns._collection:
+    for field in object_mapper(query).column_attrs:
+        col = field.key
         value = getattr(query, col)
         if value:
-            if not show_all and str(col) not in HUMAN_UNIHAN_FIELDS:
+            if not show_all and col not in HUMAN_UNIHAN_FIELDS:
                 continue
-            attrs[str(col)] = value
+            attrs[col] = value
     log.info(
         yaml.safe_dump(attrs, allow_unicode=True, default_flow_style=False).strip("\n"),
     )
@@ -271,12 +273,13 @@ def command_reverse(c: Cihai, char: str, show_all: bool) -> None:
         sys.exit()
     for k in query:
         attrs = {}
-        for col, _, _ in k.__table__.columns._collection:
+        for field in object_mapper(k).column_attrs:
+            col = field.key
             value = getattr(k, col)
             if value:
-                if not show_all and str(col) not in HUMAN_UNIHAN_FIELDS:
+                if not show_all and col not in HUMAN_UNIHAN_FIELDS:
                     continue
-                attrs[str(col)] = value
+                attrs[col] = value
         log.info(
             yaml.safe_dump(attrs, allow_unicode=True, default_flow_style=False).strip(
                 "\n",

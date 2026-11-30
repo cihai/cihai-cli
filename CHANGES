@@ -39,6 +39,8 @@ $ uvx --from 'cihai-cli' --prerelease allow cihai
 _Notes on the upcoming release will go here._
 <!-- END PLACEHOLDER - ADD NEW CHANGELOG ENTRIES BELOW THIS LINE -->
 
+The CLI discovers result fields through SQLAlchemy’s public mapper. Contributors can check the CLI, tests and Sphinx extension with ty. ([#365](https://github.com/cihai/cihai-cli/pull/365))
+
 ### Breaking changes
 
 #### Python 3.11 is now the minimum

@@ -53,7 +53,8 @@ include = [
 ]
 dependencies = [
   "cihai~=0.38.0",
-  "PyYAML"
+  "PyYAML",
+  "SQLAlchemy",
 ]
 
 [project.urls]
@@ -83,7 +84,7 @@ dev = [
   "pytest-cov",
   # Lint
   "ruff>=0.17.3",
-  "mypy",
+  "ty==0.0.113",
   # Annotations
   "types-colorama",
   "types-docutils",
@@ -113,7 +114,7 @@ coverage =[
 ]
 lint = [
   "ruff>=0.17.3",
-  "mypy",
+  "ty==0.0.113",
 ]
 
 [project.scripts]
@@ -149,22 +150,14 @@ sphinx-gp-sitemap = false
 sphinx-gp-theme = false
 sphinx-ux-autodoc-layout = false
 sphinx-ux-badges = false
+# Let contributors install the pinned checker during the release cooldown.
+ty = false
 
-[tool.mypy]
-strict = true
-python_version = "3.11"
-mypy_path = ["src"]
-explicit_package_bases = true
-files = [
-  "src/",
-  "tests/",
-]
-
-[[tool.mypy.overrides]]
-module = [
-  "cihai.*",
-]
-ignore_missing_imports = true
+[tool.ty.rules]
+dynamic-function-decorator-return = "error"
+missing-type-argument = "error"
+possibly-unresolved-reference = "warn"
+unsound-return = "error"
 
 [tool.ruff]
 target-version = "py311"
@@ -179,6 +172,8 @@ extend-select = [
   "I", # isort
   "UP", # pyupgrade
   "A", # flake8-builtins
+  "ANN0", # require parameter annotations
+  "ANN2", # require return annotations
   "B", # flake8-bugbear
   "C4", # flake8-comprehensions
   "COM", # flake8-commas

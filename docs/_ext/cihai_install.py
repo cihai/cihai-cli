@@ -550,7 +550,7 @@ class CihaiInstallDirective(SphinxDirective):
     """Render the ``{cihai-install}`` directive."""
 
     has_content = False
-    option_spec: t.ClassVar[dict[str, t.Callable[[str], t.Any]]] = {
+    option_spec: t.ClassVar[dict[str, cabc.Callable[[str], str]] | None] = {
         "variant": lambda arg: directives.choice(arg, ("full", "compact")),
     }
     default_options: t.ClassVar[dict[str, t.Any]] = {
@@ -568,7 +568,7 @@ class CihaiUsageDirective(SphinxDirective):
     """Render the ``{cihai-usage}`` directive."""
 
     has_content = False
-    option_spec: t.ClassVar[dict[str, t.Callable[[str], t.Any]]] = {
+    option_spec: t.ClassVar[dict[str, cabc.Callable[[str], str]] | None] = {
         "variant": lambda arg: directives.choice(arg, ("full", "compact")),
     }
     default_options: t.ClassVar[dict[str, t.Any]] = {

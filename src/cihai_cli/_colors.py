@@ -54,7 +54,7 @@ class Colors:
         # FORCE_COLOR overrides TTY detection
         if os.environ.get("FORCE_COLOR"):
             return True
-        return sys.stdout.isatty()
+        return bool(sys.stdout.isatty())
 
     @property
     def enabled(self) -> bool:
