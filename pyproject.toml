@@ -43,14 +43,7 @@ keywords = [
   "terminal",
   "shell",
 ]
-homepage = "https://cihai-cli.git-pull.com"
 readme = "README.md"
-packages = [
-  { include = "*", from = "src" },
-]
-include = [
-  { path = "tests", format = "sdist" },
-]
 dependencies = [
   "cihai~=0.38.0",
   "PyYAML",
@@ -58,10 +51,11 @@ dependencies = [
 ]
 
 [project.urls]
-"Bug Tracker" = "https://github.com/cihai/cihai-cli/issues"
+Homepage = "https://cihai-cli.git-pull.com"
 Documentation = "https://cihai-cli.git-pull.com"
 Repository = "https://github.com/cihai/cihai-cli"
-"Release notes" = "https://github.com/cihai/cihai-cli/blob/master/CHANGES"
+Changelog = "https://cihai-cli.git-pull.com/history.html"
+Issues = "https://github.com/cihai/cihai-cli/issues"
 "Q & A" = "https://github.com/cihai/cihai-cli/discussions"
 
 [dependency-groups]
