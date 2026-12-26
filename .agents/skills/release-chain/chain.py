@@ -12,6 +12,7 @@ import dataclasses
 import json
 import os
 import pathlib
+import re
 import subprocess
 import sys
 import tempfile
@@ -23,14 +24,17 @@ import urllib.request
 
 from packaging.requirements import Requirement
 from packaging.specifiers import SpecifierSet
+from packaging.utils import canonicalize_name
 from packaging.version import Version
 
 if t.TYPE_CHECKING:
-    from collections.abc import Callable, Iterator
+    from collections.abc import Callable, Iterator, Sequence
 
 INDEX_TRIES = 10
 INDEX_WAIT = 6
 COMMAND_LIMIT = 120
+# Blank lines, comments and the "notes will go here" line of a changelog.
+PLACEHOLDER = re.compile(r"\s*|<!--.*|_.*_")
 # The docs sites answer 403 to urllib's default User-Agent.
 HEADERS = {"Cache-Control": "no-cache", "User-Agent": "release-chain/1.0"}
 
@@ -104,13 +108,41 @@ def fetch(url: str) -> str:
     except urllib.error.HTTPError as e:
         msg = f"{url} returned {e.code}"
         raise DriverError(msg) from e
+    except (urllib.error.URLError, TimeoutError) as e:
+        msg = f"could not reach {url}"
+        raise DriverError(msg) from e
+
+
+def run(
+    command: Sequence[str],
+    cwd: pathlib.Path | None = None,
+    env: dict[str, str] | None = None,
+) -> subprocess.CompletedProcess[str]:
+    """Run a command, reporting a missing or stuck tool as one line."""
+    try:
+        return subprocess.run(
+            command,
+            capture_output=True,
+            text=True,
+            check=False,
+            cwd=cwd,
+            env=env,
+            timeout=COMMAND_LIMIT,
+        )
+    except FileNotFoundError as e:
+        msg = f"{command[0]} is not installed"
+        raise DriverError(msg) from e
+    except subprocess.TimeoutExpired as e:
+        msg = f"{' '.join(command[:3])} ran past {COMMAND_LIMIT} seconds"
+        raise DriverError(msg) from e
 
 
 def gh(*args: str) -> str:
     """Return the output of a read-only ``gh`` command."""
-    done = subprocess.run(["gh", *args], capture_output=True, text=True, check=False)
+    done = run(["gh", *args])
     if done.returncode:
-        msg = f"gh {' '.join(args[:2])}: {done.stderr.strip().splitlines()[0]}"
+        reason = done.stderr.strip() or f"exit {done.returncode}"
+        msg = f"gh {' '.join(args[:2])}: {reason.splitlines()[0]}"
         raise DriverError(msg)
     return done.stdout
 
@@ -127,22 +159,36 @@ def gh_file(name: str, path: str, ref: str = "master") -> str:
 
 def needs(requirements: list[str], upstream: str | None) -> SpecifierSet:
     """Return the versions of ``upstream`` that a requirement list accepts."""
+    if upstream is None:
+        return SpecifierSet()
     for requirement in map(Requirement, requirements):
-        if requirement.name == upstream:
+        if canonicalize_name(requirement.name) == upstream:
             return requirement.specifier
-    return SpecifierSet()
+    msg = f"found no {upstream} requirement in {requirements}"
+    raise DriverError(msg)
 
 
-def unreleased_headings(changes: str) -> list[str]:
-    """Return the entry titles of a changelog's unreleased section."""
-    headings: list[str] = []
-    inside = False
+def unreleased_notes(changes: str) -> list[str]:
+    """Return the entry titles of a changelog's unreleased section.
+
+    Notes without a title are listed by their first line, or one per bullet.
+    """
+    notes: list[str] = []
+    inside = titled = started = False
     for line in changes.splitlines():
-        if line.startswith("## "):
-            inside = line.endswith("(unreleased)")
-        elif inside and line.startswith("#### "):
-            headings.append(line.removeprefix("#### "))
-    return headings
+        if line.startswith("#"):
+            if line.startswith("## "):
+                inside = line.endswith("(unreleased)")
+            titled = inside and line.startswith("#### ")
+            started = False
+            if titled:
+                notes.append(line.removeprefix("#### "))
+        elif not inside or titled or PLACEHOLDER.fullmatch(line):
+            continue
+        elif line.startswith("- ") or not started:
+            notes.append(f"(no title) {line.removeprefix('- ')}")
+            started = True
+    return notes
 
 
 def read_state(project: Project) -> State:
@@ -166,7 +212,7 @@ def read_state(project: Project) -> State:
         published_needs=needs(info["requires_dist"] or [], project.upstream),
         master=Version(meta["version"]),
         master_needs=needs(meta["dependencies"], project.upstream),
-        unreleased=unreleased_headings(gh_file(project.name, "CHANGES")),
+        unreleased=unreleased_notes(gh_file(project.name, "CHANGES")),
         tests=(runs[0]["conclusion"] or runs[0]["status"]) if runs else "none",
     )
 
@@ -215,8 +261,8 @@ def command_status() -> int:
         pin = f"  needs {upstream}{state.master_needs}" if upstream else ""
         print(f"{name}  PyPI {state.published}  tests {state.tests}{pin}")
         print(f"  next: {steps[name] or 'nothing'}")
-        for heading in state.unreleased:
-            print(f"  unreleased: {heading}")
+        for note in state.unreleased:
+            print(f"  unreleased: {note}")
     return 0
 
 
@@ -246,6 +292,7 @@ def check_pypi(project: Project, version: str) -> str:
 
 def wait_for_index(project: Project, version: str) -> None:
     """Wait until installers can see a version PyPI already shows."""
+    fetch(f"https://pypi.org/pypi/{project.name}/{version}/json")
     wheel = f"{project.name.replace('-', '_')}-{version}-"
     for _ in range(INDEX_TRIES):
         if wheel in fetch(f"https://pypi.org/simple/{project.name}/"):
@@ -273,24 +320,13 @@ def check_install(project: Project, version: str) -> str:
         }
         requirement = f"{project.name}=={version}"
         install = ("uv", "pip", "install", "--quiet", "--refresh", requirement)
-        for command, command_env in (
-            (("uv", "venv", "--quiet", str(home / "venv")), env),
-            (install, env),
-            (project.smoke, clean),
+        # uv runs where the caller is, since a version manager may pin it there.
+        for command, cwd, command_env in (
+            (("uv", "venv", "--quiet", str(home / "venv")), None, env),
+            (install, None, env),
+            (project.smoke, home, clean),
         ):
-            try:
-                done = subprocess.run(
-                    command,
-                    capture_output=True,
-                    text=True,
-                    check=False,
-                    cwd=home,
-                    env=command_env,
-                    timeout=COMMAND_LIMIT,
-                )
-            except subprocess.TimeoutExpired as e:
-                msg = f"{' '.join(command[:3])} ran past {COMMAND_LIMIT} seconds"
-                raise DriverError(msg) from e
+            done = run(command, cwd=cwd, env=command_env)
             output = done.stdout + done.stderr
             if done.returncode:
                 msg = f"{' '.join(command[:3])} failed: {output.strip()[-300:]}"
@@ -348,7 +384,7 @@ def main() -> int:
     try:
         if args.command == "status":
             return command_status()
-        return command_verify(args.project, args.version)
+        return command_verify(args.project, args.version.removeprefix("v"))
     except DriverError as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
