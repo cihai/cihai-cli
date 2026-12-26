@@ -290,21 +290,30 @@ def check_pypi(project: Project, version: str) -> str:
     return "PyPI has the wheel and the sdist"
 
 
-def wait_for_index(project: Project, version: str) -> None:
-    """Wait until installers can see a version PyPI already shows."""
-    fetch(f"https://pypi.org/pypi/{project.name}/{version}/json")
-    wheel = f"{project.name.replace('-', '_')}-{version}-"
+def install(requirement: str, env: dict[str, str]) -> None:
+    """Install a release, waiting while PyPI's caches catch up with it.
+
+    PyPI caches its index per format and compression, so only uv can tell when
+    uv sees the release.
+    """
     for _ in range(INDEX_TRIES):
-        if wheel in fetch(f"https://pypi.org/simple/{project.name}/"):
+        done = run(
+            ("uv", "pip", "install", "--quiet", "--refresh", requirement), env=env
+        )
+        if not done.returncode:
             return
+        reason = " ".join(done.stderr.split())
+        if f"no version of {requirement} " not in reason:
+            msg = f"uv pip install failed: {reason[-300:]}"
+            raise DriverError(msg)
         time.sleep(INDEX_WAIT)
-    msg = f"PyPI's install index does not list {version} yet"
+    msg = f"uv does not see {requirement} on PyPI yet"
     raise DriverError(msg)
 
 
 def check_install(project: Project, version: str) -> str:
     """Install the release as a user would and run it on real data."""
-    wait_for_index(project, version)
+    fetch(f"https://pypi.org/pypi/{project.name}/{version}/json")
     with tempfile.TemporaryDirectory(prefix="release-chain-") as directory:
         home = pathlib.Path(directory)
         env = {
@@ -318,19 +327,17 @@ def check_install(project: Project, version: str) -> str:
             f"XDG_{kind}_HOME": str(home / kind.lower())
             for kind in ("CACHE", "CONFIG", "DATA")
         }
-        requirement = f"{project.name}=={version}"
-        install = ("uv", "pip", "install", "--quiet", "--refresh", requirement)
         # uv runs where the caller is, since a version manager may pin it there.
-        for command, cwd, command_env in (
-            (("uv", "venv", "--quiet", str(home / "venv")), None, env),
-            (install, None, env),
-            (project.smoke, home, clean),
-        ):
-            done = run(command, cwd=cwd, env=command_env)
-            output = done.stdout + done.stderr
-            if done.returncode:
-                msg = f"{' '.join(command[:3])} failed: {output.strip()[-300:]}"
-                raise DriverError(msg)
+        done = run(("uv", "venv", "--quiet", str(home / "venv")), env=env)
+        if done.returncode:
+            msg = f"uv venv failed: {done.stderr.strip()[-300:]}"
+            raise DriverError(msg)
+        install(f"{project.name}=={version}", env)
+        done = run(project.smoke, cwd=home, env=clean)
+        output = done.stdout + done.stderr
+        if done.returncode:
+            msg = f"{' '.join(project.smoke[:3])} failed: {output.strip()[-300:]}"
+            raise DriverError(msg)
         if project.expect not in output:
             msg = f"{project.smoke[0]} did not print {project.expect!r}"
             raise DriverError(msg)
