@@ -33,13 +33,18 @@ $ uv add cihai-cli --prerelease allow
 $ uvx --from 'cihai-cli' --prerelease allow cihai
 ```
 
-## cihai-cli 0.36.x (unreleased)
+## cihai-cli 0.37.x (unreleased)
 
 <!-- KEEP THIS PLACEHOLDER - DO NOT REMOVE OR MODIFY THIS LINE -->
 _Notes on the upcoming release will go here._
 <!-- END PLACEHOLDER - ADD NEW CHANGELOG ENTRIES BELOW THIS LINE -->
 
-The CLI discovers result fields through SQLAlchemy’s public mapper. Contributors can check the CLI, tests and Sphinx extension with ty. ([#365](https://github.com/cihai/cihai-cli/pull/365))
+## cihai-cli 0.36.0 (2026-12-26)
+
+cihai-cli 0.36.0 moves to cihai 0.39.0, so `cihai info --all` shows `kCihaiT`
+again and the character data fields match Unicode 17.0. Installing it no longer
+brings in mypy. Before upgrading, note that Python 3.11 is the new minimum, and
+delete an existing cihai database so it is rebuilt with the missing values.
 
 ### Breaking changes
 
@@ -55,6 +60,13 @@ This brings `unihan-etl` 0.44.0, whose fields match Unicode 17.0.
 `cihai info --all` shows `kCihaiT` again. If you already have a cihai database,
 delete it so the next command rebuilds it. Installing cihai-cli no longer pulls
 in mypy.
+
+### Development
+
+#### ty replaces mypy for type checks (#365)
+
+`uv run ty check` covers the CLI, tests and Sphinx extension. The CLI now reads
+result fields through SQLAlchemy's public mapper.
 
 ## cihai-cli 0.35.0 (2026-10-24)
 
