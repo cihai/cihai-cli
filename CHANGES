@@ -39,6 +39,22 @@ $ uvx --from 'cihai-cli' --prerelease allow cihai
 _Notes on the upcoming release will go here._
 <!-- END PLACEHOLDER - ADD NEW CHANGELOG ENTRIES BELOW THIS LINE -->
 
+### What's new
+
+#### `cihai info --all` shows old and new Japanese forms (#376)
+
+`kJapaneseNewVariant` is the modern Japanese form of an old character, and
+`kJapaneseOldVariant` is the old forms of a modern one. Both fields are new in
+Unicode 18.0. Plain `cihai info` shows the same fields as before.
+
+### Dependencies
+
+#### Minimum `cihai~=0.41.0` (was `~=0.40.0`) (#376)
+
+The first command after upgrading downloads UNIHAN again and rebuilds your
+database, so it needs a network connection. cihai-cli 0.37.0 and older cannot
+open a rebuilt database. To go back, delete it.
+
 ## cihai-cli 0.37.0 (2026-12-26)
 
 cihai-cli 0.37.0 moves to cihai 0.40.0, so the character data fields match
