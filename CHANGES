@@ -33,11 +33,17 @@ $ uv add cihai-cli --prerelease allow
 $ uvx --from 'cihai-cli' --prerelease allow cihai
 ```
 
-## cihai-cli 0.38.x (unreleased)
+## cihai-cli 0.39.x (unreleased)
 
 <!-- KEEP THIS PLACEHOLDER - DO NOT REMOVE OR MODIFY THIS LINE -->
 _Notes on the upcoming release will go here._
 <!-- END PLACEHOLDER - ADD NEW CHANGELOG ENTRIES BELOW THIS LINE -->
+
+## cihai-cli 0.38.0 (2026-12-26)
+
+cihai-cli 0.38.0 moves to cihai 0.41.0, so `cihai info --all` shows the old and
+new Japanese forms of a character. The first command after upgrading downloads
+UNIHAN again and rebuilds your database.
 
 ### What's new
 
