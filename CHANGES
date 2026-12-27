@@ -39,6 +39,13 @@ $ uvx --from 'cihai-cli' --prerelease allow cihai
 _Notes on the upcoming release will go here._
 <!-- END PLACEHOLDER - ADD NEW CHANGELOG ENTRIES BELOW THIS LINE -->
 
+### What's new
+
+#### Plain output shows old and new Japanese forms (#377)
+
+`cihai info` and `cihai reverse` now show `kJapaneseNewVariant` and
+`kJapaneseOldVariant` without `--all`, for the characters that have them.
+
 ## cihai-cli 0.38.0 (2026-12-26)
 
 cihai-cli 0.38.0 moves to cihai 0.41.0, so `cihai info --all` shows the old and
