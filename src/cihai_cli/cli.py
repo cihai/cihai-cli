@@ -28,6 +28,8 @@ HUMAN_UNIHAN_FIELDS = [
     "kDefinition",
     "kCantonese",
     "kHangul",
+    "kJapaneseNewVariant",
+    "kJapaneseOldVariant",
     "kJapaneseOn",
     "kKorean",
     "kMandarin",
