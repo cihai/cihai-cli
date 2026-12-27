@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import logging
 import sys
 import typing as t
 
@@ -78,6 +79,53 @@ def test_cli_reflects_after_bootstrap(
     except SystemExit:
         output = "".join(list(capsys.readouterr().err))
         assert "cihai info" in output
+
+
+@pytest.mark.parametrize(
+    ("args", "expected"),
+    [
+        (
+            ["info", "弁"],
+            {
+                "char": "弁",
+                "ucn": "U+5F01",
+                "kJapaneseOldVariant": "U+74E3 U+8FA8 U+8FAF",
+            },
+        ),
+        (
+            ["reverse", "U+4E58"],
+            {"char": "乘", "ucn": "U+4E58", "kJapaneseNewVariant": "U+4E57"},
+        ),
+    ],
+    ids=["info", "reverse"],
+)
+def test_plain_output_shows_japanese_variants(
+    tmp_path: pathlib.Path,
+    caplog: pytest.LogCaptureFixture,
+    tmpdb_file: pathlib.Path,
+    unihan_options: UnihanOptions,
+    args: list[str],
+    expected: dict[str, str],
+) -> None:
+    """Both commands show the Japanese variant fields without ``--all``."""
+    config = {
+        "database": {"url": f"sqlite:///{tmpdb_file}"},
+        "unihan_options": {
+            key: str(unihan_options[key]) for key in ("source", "work_dir", "zip_path")
+        },
+    }
+    config_file = tmp_path / "config.yml"
+    config_file.write_text(yaml.dump(config), encoding="utf-8")
+
+    with caplog.at_level(logging.INFO):
+        cli(["-c", str(config_file), *args])
+
+    records = [
+        yaml.safe_load(record.message)
+        for record in caplog.records
+        if record.message.startswith("char: ")
+    ]
+    assert expected in records
 
 
 @pytest.mark.parametrize("flag", ["-V", "--version"])

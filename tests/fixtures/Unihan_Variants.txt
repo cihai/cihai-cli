@@ -10,6 +10,8 @@
 #
 # This file contains data on the following fields from the Unihan database:
 #	kCompatibilityVariant
+#	kJapaneseNewVariant
+#	kJapaneseOldVariant
 #	kSemanticVariant
 #	kSimplifiedVariant
 #	kSpecializedSemanticVariant
@@ -42,6 +44,9 @@ U+3493	kSimplifiedVariant	U+20242
 U+349A	kSemanticVariant	U+7A69<kFenn,kMatthews
 U+349A	kSpecializedSemanticVariant	U+6587<kFenn
 U+349E	kSemanticVariant	U+5136<kMatthews
+U+4E57	kJapaneseOldVariant	U+4E58
+U+4E58	kJapaneseNewVariant	U+4E57
+U+5F01	kJapaneseOldVariant	U+74E3 U+8FA8 U+8FAF
 U+9F9F	kTraditionalVariant	U+9F9C
 U+9FA0	kSemanticVariant	U+7C65
 U+9FA1	kSemanticVariant	U+5439<kMatthews
