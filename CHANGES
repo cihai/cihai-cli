@@ -39,6 +39,13 @@ $ uvx --from 'cihai-cli' --prerelease allow cihai
 _Notes on the upcoming release will go here._
 <!-- END PLACEHOLDER - ADD NEW CHANGELOG ENTRIES BELOW THIS LINE -->
 
+### Dependencies
+
+#### Minimum `cihai~=0.40.0` (was `~=0.39.0`) (#375)
+
+This brings `unihan-etl` 0.45.0, whose fields match Unicode 18.0. Command output
+does not change, and existing databases keep working.
+
 ## cihai-cli 0.36.0 (2026-12-26)
 
 cihai-cli 0.36.0 moves to cihai 0.39.0, so `cihai info --all` shows `kCihaiT`
