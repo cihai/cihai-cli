@@ -258,7 +258,7 @@ wheels = [
 
 [[package]]
 name = "cihai"
-version = "0.40.0"
+version = "0.41.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "appdirs" },
@@ -266,9 +266,9 @@ dependencies = [
     { name = "sqlalchemy" },
     { name = "unihan-etl" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d6/92/08748e2f18c9fab0fcb38f3f8fc2321db08c8fdf9725b6b861328aa49b9e/cihai-0.40.0.tar.gz", hash = "sha256:d82e47bc77df9bd89444edb93c37b382080f3f9e5f8d1f4906fd5fbf7191a372", size = 301870, upload-time = "2026-12-27T00:40:46.584Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6b/3f/dd350c31f845c74567f7cbfecb636fd9392e00b126a31417973d9bebc0df/cihai-0.41.0.tar.gz", hash = "sha256:8dea91cc7ffcb1d35c883b7542da694ed47161ea3e0bb8c65dc79c70e6530a92", size = 303776, upload-time = "2026-12-27T01:51:27.109Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/31/5d/76106fe027d770d146862734e06d006b7e25a5c8693e6995936c70f541dd/cihai-0.40.0-py3-none-any.whl", hash = "sha256:638863e9d7fbed733de233d8b6a9f55fbfa9c2e146a1273451273fb321edaf38", size = 26180, upload-time = "2026-12-27T00:40:45.223Z" },
+    { url = "https://files.pythonhosted.org/packages/55/b7/1996f7325dbbad1e4ddc8df735f263c50dcfea0c96d905b54568afc2dc3f/cihai-0.41.0-py3-none-any.whl", hash = "sha256:e74a758c26787af41b2b75032b40195955c02e199112e51768f162d066f5fa92", size = 26624, upload-time = "2026-12-27T01:51:25.997Z" },
 ]
 
 [[package]]
@@ -329,7 +329,7 @@ testing = [
 
 [package.metadata]
 requires-dist = [
-    { name = "cihai", specifier = "~=0.40.0" },
+    { name = "cihai", specifier = "~=0.41.0" },
     { name = "pyyaml" },
     { name = "sqlalchemy" },
 ]
