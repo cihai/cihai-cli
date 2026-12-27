@@ -258,7 +258,7 @@ wheels = [
 
 [[package]]
 name = "cihai"
-version = "0.39.0"
+version = "0.40.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "appdirs" },
@@ -266,9 +266,9 @@ dependencies = [
     { name = "sqlalchemy" },
     { name = "unihan-etl" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c2/bb/12affffe7d5f5314a9f8f938fbf6a236c562a12db1e5ec01129b16a0786e/cihai-0.39.0.tar.gz", hash = "sha256:19c893e3cbcc8e1e2c90fbad7fb0f67e8cc4e13291ceac70ab289129317f7d9b", size = 301817, upload-time = "2026-12-26T16:06:58.445Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d6/92/08748e2f18c9fab0fcb38f3f8fc2321db08c8fdf9725b6b861328aa49b9e/cihai-0.40.0.tar.gz", hash = "sha256:d82e47bc77df9bd89444edb93c37b382080f3f9e5f8d1f4906fd5fbf7191a372", size = 301870, upload-time = "2026-12-27T00:40:46.584Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7e/f4/cc949f68abb9b9cac1095411dc743c913ef794ca8ac757d05fd48401241f/cihai-0.39.0-py3-none-any.whl", hash = "sha256:f2cc16fd9969f1392b73a452685fa28447fd8b30fa2b4e85332d5aeae2c4302e", size = 26181, upload-time = "2026-12-26T16:06:57.231Z" },
+    { url = "https://files.pythonhosted.org/packages/31/5d/76106fe027d770d146862734e06d006b7e25a5c8693e6995936c70f541dd/cihai-0.40.0-py3-none-any.whl", hash = "sha256:638863e9d7fbed733de233d8b6a9f55fbfa9c2e146a1273451273fb321edaf38", size = 26180, upload-time = "2026-12-27T00:40:45.223Z" },
 ]
 
 [[package]]
@@ -329,7 +329,7 @@ testing = [
 
 [package.metadata]
 requires-dist = [
-    { name = "cihai", specifier = "~=0.39.0" },
+    { name = "cihai", specifier = "~=0.40.0" },
     { name = "pyyaml" },
     { name = "sqlalchemy" },
 ]
@@ -1567,7 +1567,7 @@ sdist = { url = "https://files.pythonhosted.org/packages/6f/a4/691ab63b17505a260
 
 [[package]]
 name = "unihan-etl"
-version = "0.44.0"
+version = "0.45.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "appdirs" },
@@ -1575,9 +1575,9 @@ dependencies = [
     { name = "unicodecsv" },
     { name = "zhon" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/5c/13/d1e36700b2f7118e9eedf5e815a73818c0ae9b29b7b6fa6cae69d6e94b20/unihan_etl-0.44.0.tar.gz", hash = "sha256:9f501825b668f34e4e53af3ac5132eafa55d148c9df49e59c1ff9be8e074c837", size = 383823, upload-time = "2026-12-26T12:02:03.69Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7a/b5/5c12bad26dc8774e24852ea565b32fed13364fa4a58e977551977dca5bfc/unihan_etl-0.45.0.tar.gz", hash = "sha256:f8532b7728c68e1e1c7b59721fe4816ec123b716b09252b274d43709e8b17d37", size = 384319, upload-time = "2026-12-27T00:20:41.071Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/cb/da/c6fbc496e271e14376c4a96dbf446424fe41fd435b40587f00c505ec8741/unihan_etl-0.44.0-py3-none-any.whl", hash = "sha256:4cd5c6a857b3da97531cc66ea8d81f7c6bf46daf41aaef845925785f9f715f53", size = 89792, upload-time = "2026-12-26T12:02:02.195Z" },
+    { url = "https://files.pythonhosted.org/packages/dc/38/997eafb24677d958e4d837b8b2e4e7d6184292e8988f0f09ce6ca7fa75b5/unihan_etl-0.45.0-py3-none-any.whl", hash = "sha256:c599cce9f3a60407c32b9a804263e34d29ee309371565d513389d430cc42561e", size = 89049, upload-time = "2026-12-27T00:20:39.553Z" },
 ]
 
 [[package]]
