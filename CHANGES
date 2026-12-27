@@ -33,11 +33,17 @@ $ uv add cihai-cli --prerelease allow
 $ uvx --from 'cihai-cli' --prerelease allow cihai
 ```
 
-## cihai-cli 0.37.x (unreleased)
+## cihai-cli 0.38.x (unreleased)
 
 <!-- KEEP THIS PLACEHOLDER - DO NOT REMOVE OR MODIFY THIS LINE -->
 _Notes on the upcoming release will go here._
 <!-- END PLACEHOLDER - ADD NEW CHANGELOG ENTRIES BELOW THIS LINE -->
+
+## cihai-cli 0.37.0 (2026-12-26)
+
+cihai-cli 0.37.0 moves to cihai 0.40.0, so the character data fields match
+Unicode 18.0. Commands print the same output as with 0.36.0, and existing
+databases keep working.
 
 ### Dependencies
 
