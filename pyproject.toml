@@ -45,7 +45,7 @@ keywords = [
 ]
 readme = "README.md"
 dependencies = [
-  "cihai~=0.40.0",
+  "cihai~=0.41.0",
   "PyYAML",
   "SQLAlchemy",
 ]
